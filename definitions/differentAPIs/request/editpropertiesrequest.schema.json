@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drawing-schemas.onshape.com/differentAPIs/request/editpropertiesrequest",
+  "title": "Edit drawing properties",
+  "description": "Edits the drawing-level properties of annotations, dimensions and views. Only the properties present are changed; a value equal to the current one is accepted and changes nothing, so an export can be sent back as it is. standard, units and the other export-only values are accepted only unchanged; hatchPatternType and targetHatchPatternType follow their hatch pattern and are ignored. A member that does not apply to a property (e.g. lineType of allBendLines) or a value it does not offer (e.g. None for dimensions.textJustification) rejects the request. The whole request is validated before anything changes; an invalid value rejects it without changes.",
+  "type": "object",
+  "properties": {
+    "formatVersion": {
+      "type": "string",
+      "description": "Schema version",
+      "const": "2021-01-01"
+    },
+    "requestId": {
+      "type": "string",
+      "description": "Unique id for proper request tracking"
+    },
+    "messageName": {
+      "type": "string",
+      "const": "onshapeEditProperties",
+      "description": "Type of request"
+    },
+    "description": {
+      "description": "History entry for the requested change in drawing",
+      "title": "History content",
+      "type": "string"
+    },
+    "properties": {
+      "description": "Drawing properties to change, with the structure of the exported drawing properties.",
+      "$ref": "../../drawingproperties.schema.json"
+    }
+  },
+  "additionalProperties": false,
+  "required": [ "formatVersion", "messageName", "properties" ]
+}

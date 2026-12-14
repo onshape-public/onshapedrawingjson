@@ -1,0 +1,21 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/types/constrainedentity",
+    "title": "Constrained entity",
+    "description": "Geometry a sketch constraint applies to.",
+    "type": "object",
+    "properties": {
+        "edge": {
+            "description": "Sketch entity by logicalId, or view edge by uniqueId or deterministicId with viewId.",
+            "$ref": "edge.schema.json"
+        },
+        "point": {
+            "title": "Constraint point",
+            "description": "Point of the entity the constraint applies to.",
+            "type": "string",
+            "enum": [ "Start", "End", "Middle", "Center" ]
+        }
+    },
+    "additionalProperties": false,
+    "required": [ "edge" ]
+}

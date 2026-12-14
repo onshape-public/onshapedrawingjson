@@ -31,9 +31,11 @@
           "Onshape::Table::GeneralTable",
           "Onshape::Datum",
           "Onshape::SurfaceFinishSymbol",
+          "Onshape::WeldSymbol",
           "Onshape::Line",
           "Onshape::Circle",
           "Onshape::Arc",
+          "Onshape::Rectangle",
           "Onshape::SketchPoint",
           "Onshape::Spline",
           "Onshape::SplinePoint",
@@ -42,11 +44,14 @@
           "Onshape::VirtualSharp",
           "Onshape::HoleCallout",
           "Onshape::Table::BomTable",
+          "Onshape::Table::CutListTable",
           "Onshape::Hatch",
           "Onshape::LinearPatternCentermark",
           "Onshape::RevisionCallout",
           "Onshape::Table::RevisionTable",
-          "Onshape::Table::CustomTable"
+          "Onshape::Table::CustomTable",
+          "Onshape::Group",
+          "Onshape::SketchConstraint"
         ]
       }
     },
@@ -75,9 +80,11 @@
       { "properties": { "table": { "$ref":"annotations/tables/generaltable.schema.json" } } },
       { "properties": { "datum": { "$ref":"annotations/datum.schema.json" } } },
       { "properties": { "surfaceFinishSymbol": { "$ref":"annotations/surfacefinishsymbol.schema.json" } } },
+      { "properties": { "weldSymbol": { "$ref":"annotations/weldsymbol.schema.json" } } },
       { "properties": { "line": { "$ref":"annotations/line.schema.json" } } },
       { "properties": { "circle": { "$ref":"annotations/circle.schema.json" } } },
       { "properties": { "arc": { "$ref":"annotations/arc.schema.json" } } },
+      { "properties": { "rectangle": { "$ref":"annotations/rectangle.schema.json" } } },
       { "properties": { "sketchPoint": { "$ref":"annotations/sketchpoint.schema.json" } } },
       { "properties": { "spline": { "$ref":"annotations/spline.schema.json" } } },
       { "properties": { "splinePoint": { "$ref":"annotations/splinePoint.schema.json" } } },
@@ -86,11 +93,14 @@
       { "properties": { "virtualSharp": { "$ref":"annotations/virtualsharp.schema.json" } } },
       { "properties": { "holeCallout": { "$ref":"annotations/holecallout.schema.json" } } },
       { "properties": { "bomTable": { "$ref":"annotations/tables/bomtable.schema.json" } } },
+      { "properties": { "cutListTable": { "$ref":"annotations/tables/cutlisttable.schema.json" } } },
       { "properties": { "hatch": { "$ref":"annotations/hatch.schema.json" } } },
       { "properties": { "linearPatternCentermark": { "$ref":"annotations/linearpatterncentermark.schema.json" } } },
       { "properties": { "revisionCallout": { "$ref":"annotations/revisioncallout.schema.json" } } },
       { "properties": { "revisionTable": { "$ref":"annotations/tables/revisiontable.schema.json" } } },
-      { "properties": { "customTable": { "$ref":"annotations/tables/customtable.schema.json" } } }
+      { "properties": { "customTable": { "$ref":"annotations/tables/customtable.schema.json" } } },
+      { "properties": { "group": { "$ref":"annotations/group.schema.json" } } },
+      { "properties": { "sketchConstraint": { "$ref":"annotations/sketchconstraint.schema.json" } } }
     ],
     "required": ["type"]
   }

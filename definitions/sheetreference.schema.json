@@ -17,7 +17,7 @@
             "type": "number"
         }
     },
-    "oneOf": [
+    "anyOf": [
         {
             "required": [ "logicalId" ]
         },

@@ -1,0 +1,72 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/tables/cutlisttable",
+    "title": "Cut List Table",
+    "description": "Cut list table of a composite part. The rows, columns, header and cell contents come from the cut list of the composite part: export returns them, and create and edit ignore them. The formatting of the cells (isBold, isItalic, isUnderlined, isStrikeThrough, font, textHeight and alignment), which the Drawing UI changes per cell, is exported in cells and applied on create and edit, so a table created from an export keeps it; on edit, only the listed cells change. A cell row is its data row, counted over the parts of a split table, and a cell outside the table is skipped. On create, the table is placed on the active sheet, or on the sheet given by the request's sheetDetails. The request cannot link the table to a view: the first cut list table of the drawing becomes the default table of its views, and a later one is linked to none. Row heights and column widths are applied before the table is placed, so it is placed at its final size. Their row and column indexes count from the first part of a split table, as exported. splitRows cannot be set.",
+    "type": "object",
+    "allOf": [
+        {
+            "$ref": "./generaltable.schema.json"
+        },
+        {
+            "type": "object",
+            "properties": {
+                "showTitleRow": {
+                    "description": "A cut list table has no title row.",
+                    "const": false
+                },
+                "showHeaderRow": {
+                    "description": "The header row is always shown.",
+                    "const": true
+                },
+                "cellOverrides": {
+                    "description": "The cells cannot be overridden.",
+                    "maxItems": 0
+                },
+                "formatting": {
+                    "description": "Formatting of the table. tableWidth, tableHeight, minTableWidth, minTableHeight and styleByRowType cannot be set. On create, fixedCorners defaults to FixedCornerTopRight and flowDirection to TtoB.",
+                    "not": {
+                        "anyOf": [
+                            { "required": ["tableWidth"] },
+                            { "required": ["tableHeight"] },
+                            { "required": ["minTableWidth"] },
+                            { "required": ["minTableHeight"] },
+                            { "required": ["styleByRowType"] }
+                        ]
+                    }
+                },
+                "reference": {
+                    "description": "The composite part whose cut list the table shows. elementId is the Part Studio of the composite part and idTag is the composite part's id. Set documentId and versionId for a Part Studio in another document, versionId for a version of this document, and configuration for a configuration of the Part Studio. Required on create. On edit, the reference cannot be changed: it can only be sent back as exported.",
+                    "$ref": "../../views/modelreference.schema.json"
+                },
+                "header": {
+                    "description": "Columns of the table, in order. The cut list of the composite part defines them, for example Item, Qty, Description, Length, Angle 1 and Angle 2. Read-only.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "./types/column.schema.json",
+                        "required": [
+                            "propertyId"
+                        ]
+                    }
+                }
+            },
+            "required": [
+                "reference"
+            ],
+            "not": {
+                "anyOf": [
+                    { "required": ["horizontalCellMargin"] },
+                    { "required": ["verticalCellMargin"] },
+                    { "required": ["splitRows"] },
+                    {
+                        "required": ["reference"],
+                        "properties": {
+                            "reference": { "not": { "required": ["idTag"] } }
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "unevaluatedProperties": false
+}

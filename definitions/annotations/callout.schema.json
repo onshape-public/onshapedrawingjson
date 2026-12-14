@@ -9,11 +9,14 @@
             "$ref": "commonproperties.schema.json#/properties/logicalId"
         },
         "position": {
-            "description":"Text position, non-associative",
+            "description":"Text position, non-associative. Required unless stackParent is given; a stacked callout is positioned by its stack.",
             "$ref": "types/point.schema.json"
         },
         "leaderPosition": {
             "$ref": "commonproperties.schema.json#/properties/leaderPosition"
+        },
+        "leaders": {
+            "$ref": "commonproperties.schema.json#/properties/leaders"
         },
         "parentAnnotation":{
             "description":"LogicalId of the parent annotation (e.g. tolerance, datum, note, dimension text etc).",
@@ -54,6 +57,49 @@
             "minimum": 0,
             "maximum": 5
         },
+        "color": {
+            "$ref": "commonproperties.schema.json#/properties/color"
+        },
+        "arrowSize": {
+            "$ref": "commonproperties.schema.json#/properties/arrowSize"
+        },
+        "arrowType": {
+            "$ref": "commonproperties.schema.json#/properties/arrowType"
+        },
+        "font": {
+            "$ref": "commonproperties.schema.json#/properties/font"
+        },
+        "textJustification": {
+            "$ref": "commonproperties.schema.json#/properties/textJustification"
+        },
+        "overrides": {
+            "$ref": "commonproperties.schema.json#/properties/overrides"
+        },
+        "stackDirection": {
+            "description": "Direction in which callouts are stacked under the stack root, present only when it overrides the callout style. Set on the stack root; null on edit resets it to the callout style.",
+            "oneOf": [
+                { "$ref": "commonproperties.schema.json#/properties/stackDirection" },
+                { "type": "null" }
+            ]
+        },
+        "stackGap": {
+            "description": "Gap between stacked callouts, in the drawing's length units, present only when it overrides the callout style. Set on the stack root; null on edit resets it to the callout style.",
+            "type": ["number", "null"],
+            "minimum": 0
+        },
+        "stackedCallouts": {
+            "description": "Logical ids of the callouts stacked under this callout, in stack order. Present only on a stack root; ignored on create; on edit, it must list the same callouts and sets their order, a different set is rejected.",
+            "type": "array",
+            "items": { "type": "string" }
+        },
+        "stackParent": {
+            "description": "Logical id of the stack root this callout is stacked under. An empty string on edit removes the callout from its stack. On create, the root must precede its members in the same request. A stacked callout has no leader.",
+            "type": "string"
+        },
+        "stackOccurrence": {
+            "description": "The instance this stacked member refers to (view edge or BOM row). Required with stackParent to stack a callout.",
+            "$ref": "types/stackOccurrence.schema.json"
+        },
         "isDangling": {
             "$ref": "commonproperties.schema.json#/properties/isDangling"
         },
@@ -65,5 +111,7 @@
         }
     },
     "additionalProperties": false,
-    "required": ["position","contents"]
+    "required": ["contents"],
+    "if": { "not": { "required": ["stackParent"] } },
+    "then": { "required": ["position"] }
 }

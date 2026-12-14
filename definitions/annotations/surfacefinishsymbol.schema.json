@@ -15,6 +15,9 @@
 		"leaderPosition": {
 		    "$ref": "commonproperties.schema.json#/properties/leaderPosition"
 		},
+		"leaders": {
+			"$ref": "commonproperties.schema.json#/properties/leaders"
+		},
 		"maxRoughness": {
 			"description": "The max roughness text",
 			"type": "string"
@@ -41,6 +44,21 @@
 		},
 		"textHeight": {
 		    "$ref": "commonproperties.schema.json#/properties/textHeight"
+		},
+		"color": {
+		    "$ref": "commonproperties.schema.json#/properties/color"
+		},
+		"font": {
+		    "$ref": "commonproperties.schema.json#/properties/font"
+		},
+		"arrowSize": {
+		    "$ref": "commonproperties.schema.json#/properties/arrowSize"
+		},
+		"arrowType": {
+		    "$ref": "commonproperties.schema.json#/properties/arrowType"
+		},
+		"overrides": {
+		    "$ref": "commonproperties.schema.json#/properties/overrides"
 		},
 		"surfaceTextType": {
 			"description": "Surface finish symbol text type, one of the predefined values.",

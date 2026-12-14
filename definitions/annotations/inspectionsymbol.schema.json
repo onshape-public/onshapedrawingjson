@@ -17,7 +17,7 @@
             "type":"string"
         },
         "parentLineIndex": {
-            "description": "Index of parent annotation: line number in multiline text/frame number in tolerace/etc.",
+            "description": "Index of the item of the parent annotation: the row with eByRow, the parameter with eByParameter. A parameter given by name takes precedence.",
             "type": "integer"
         },
         "itemParsing": {                                    
@@ -27,13 +27,16 @@
             "default": "eByRow"
         },
         "number": {
-            "description":"Number of symbol",
-            "type":"number"
+            "description":"Inspection number of the symbol, unique in the drawing. Assigned automatically on create when omitted. Numbers already used in a released revision are accepted.",
+            "type":"number",
+            "minimum": 1,
+            "maximum": 10000
         },
         "textHeight": {
             "$ref": "commonproperties.schema.json#/properties/textHeight"
         },
         "borderShape": {
+            "title": "InspectionSymbolBorderShape",
             "description":"Inspection symbol border shape, one of the predefined values",
             "type": "string",
             "enum":["Circle", "Diamond", "Double Circle", "Flag", "Hexagon", "Octagon", "Rectangle", "Square Circle", "Triangle", "Underline"]
@@ -59,7 +62,7 @@
     [
             {   "properties": {  "parentLineIndex": 
                                     {
-                                    "description": "Index of parent annotation: line number in multiline text/frame number in tolerace/etc. If we receive this it means lineParsing used is byRow.",
+                                    "description": "Index of the item of the parent annotation: the row with eByRow, the parameter with eByParameter. A parameter given by name takes precedence.",
                                     "type": "integer"
                                     }
                                 },

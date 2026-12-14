@@ -1,0 +1,19 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/group",
+    "title": "Group",
+    "description": "Defines a group of annotations, dimensions and sketch entities that move together, optionally grouped with a view. A group has no logical id: the result of a create or edit names the logical id of the entity that leads the group (or of the entity that left it), and a group is ungrouped by an edit, not by deleting that id, which deletes the entity.",
+    "type": "object",
+    "properties": {
+        "entities": {
+            "description": "Logical ids of the grouped entities, with at most one view. An entity is in at most one group. A callout, note or sketch entity is grouped with a view alone; any other group holds either callouts or revision callouts and the annotation or dimension they are grouped with, or annotations attached to one another without a callout (e.g. a feature control frame on its dimension). Create needs at least two entries (two entities, or one entity and a view); a single entry is valid only on edit. An edit changes the group its entities are in. An edit listing one entity alone removes it from its group, except that an annotation or dimension and the callout-grouped annotation attached to it stay together: an entity other than a callout or revision callout cannot leave alone while the group holds another such entity, and the edit is refused (edit the group without it instead); if the rest is no longer a valid group (e.g. a dimension left alone, or an entity grouped with a view alone), the whole group is ungrouped. The edit rules above apply only to groups with a callout or revision callout. A group of annotations attached to one another without a callout follows the attachments and is not made by a group: on create and edit it is accepted only listing exactly the exported entities, changes nothing, and names the annotation the others are attached to; attach an annotation through its own properties instead (e.g. parentAnnotation, or a datum or surface finish placed on the frame). A stacked callout stands for its main callout: listing any callout of a stack moves the whole stack, and export lists a stack by its main callout only.",
+            "type": "array",
+            "items": {
+                "$ref": "commonproperties.schema.json#/properties/logicalId"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+        }
+    },
+    "required": [ "entities" ]
+}

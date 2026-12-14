@@ -64,7 +64,8 @@
       "description": "Displays only the cut geometry (no depth). Cannot be true simultaneously with sectionDepth"
     },
     "sectionDepth": {
-      "$ref": "annotations/types/depth.schema.json"
+      "$ref": "annotations/types/depth.schema.json",
+      "description": "Depth of the section cut. Its sectionDepthPoint must be in a view the Section view command allows; on edit, a point on this section view, on a view made from it, or on a view whose depth point depends on them is refused."
     },
     "cutAngle": {
       "type": "number",

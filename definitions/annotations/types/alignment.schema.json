@@ -5,6 +5,7 @@
     "type": "object",
     "properties": {
         "alignment": {
+            "description": "Cell text alignment: vertical position and horizontal justification.",
             "type": "string",
             "enum": ["kTopLeft","kTopCenter","kTopRight","kMiddleLeft","kMiddleCenter","kMiddleRight","kBottomLeft","kBottomCenter","kBottomRight"]
         }

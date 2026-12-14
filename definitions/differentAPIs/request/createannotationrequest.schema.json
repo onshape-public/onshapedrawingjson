@@ -23,12 +23,42 @@
       "title": "History content",
       "type": "string"
     },
+    "sheetDetails": {
+      "description": "Sheet to create the annotations on, by logicalId, name or index. Without it an annotation goes on the sheet of the view or entity it references, otherwise on the active sheet.",
+      "$ref": "../../sheetreference.schema.json"
+    },
     "annotations": {
       "description": "Annotations",
       "type": "array",
       "items": {
         "$ref": "../../annotation.schema.json"
       }
+    },
+    "automaticInspection": {
+      "description": "Creates an inspection symbol on every item without one in the views, numbered in clockwise order of the views and of the annotations in each view.",
+      "type": "object",
+      "properties": {
+        "views": {
+          "description": "LogicalIds of the views. All views of the sheet (sheetDetails, or the active sheet) when omitted.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "textHeight": {
+          "description": "Height of the text. Overrides the text height from the drawing properties.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "borderShape": {
+          "$ref": "../../annotations/inspectionsymbol.schema.json#/properties/borderShape"
+        },
+        "borderSize": {
+          "$ref": "../../annotations/inspectionsymbol.schema.json#/properties/borderSize"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,

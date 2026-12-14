@@ -14,7 +14,7 @@
         },
         "dimpost": {
             "type": "string",
-            "description": "The text suffix (i.e., mm, in, cm, etc.) to add to the dimension."
+            "description": "Output only: the text format of the dimension value as the dimension has it (<> stands for the value), e.g. %%c<> on a diameter dimension across silhouette edges. Create and edit ignore it on every dimension type; the text before and after the value is set by prefix and suffix, and prefix %%c makes the diameter."
         },
         "dimtol": {
             "type": "boolean",
@@ -31,7 +31,74 @@
         "dimtp": {
             "type": "number",
             "description": "Set the upper tolerance limit for dimension text. Only available when DIMTOL or DIMLIM = 1."
-        } 
+        },
+        "color": {
+            "$ref": "../commonproperties.schema.json#/properties/color"
+        },
+        "font": {
+            "$ref": "../commonproperties.schema.json#/properties/font"
+        },
+        "textHeight": {
+            "$ref": "../commonproperties.schema.json#/properties/textHeight"
+        },
+        "arrowSize": {
+            "$ref": "../commonproperties.schema.json#/properties/arrowSize"
+        },
+        "arrowType": {
+            "$ref": "../commonproperties.schema.json#/properties/arrowType"
+        },
+        "secondArrowType": {
+            "$ref": "../commonproperties.schema.json#/properties/arrowType"
+        },
+        "textJustification": {
+            "$ref": "../commonproperties.schema.json#/properties/textJustification"
+        },
+        "textAlignment": {
+            "title": "DimensionTextAlignment",
+            "description": "Alignment of the dimension text, as defined by the drawing settings or overridden. Not applicable to ordinate dimensions.",
+            "type": "string",
+            "enum": [
+                "AlignWithDimensionLine",
+                "Horizontal"
+            ]
+        },
+        "textGap": {
+            "description": "Gap between the dimension text and dimension line, in drawing units, as defined by the drawing settings or overridden.",
+            "type": "number",
+            "minimum": 0
+        },
+        "geometryGap": {
+            "description": "Gap between the extension lines and the geometry, in drawing units, as defined by the drawing settings or overridden.",
+            "type": "number",
+            "minimum": 0
+        },
+        "extensionPastLine": {
+            "description": "Extension of the extension lines beyond the dimension line, in drawing units, as defined by the drawing settings or overridden.",
+            "type": "number",
+            "minimum": 0
+        },
+        "overrides": {
+            "description": "Lists the style properties that are overridden for the dimension.",
+            "type": "array",
+            "items": {
+                "title": "DimensionStyleOverrideProperty",
+                "type": "string",
+                "enum": [
+                    "color",
+                    "font",
+                    "textHeight",
+                    "arrowSize",
+                    "arrowType",
+                    "secondArrowType",
+                    "textJustification",
+                    "textAlignment",
+                    "textGap",
+                    "geometryGap",
+                    "extensionPastLine"
+                ]
+            },
+            "uniqueItems": true
+        }
     },
     "required": []
 }

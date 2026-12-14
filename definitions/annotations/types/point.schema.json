@@ -136,7 +136,7 @@
                     ]
                 },
                 "centerMarkGripPointType": {
-                    "description":"Type of grip point of Centermark",
+                    "description":"Type of grip point of Centermark. A radial or diametric dimension on a member of a circular centermark pattern needs left or right, which both name the arc along the bolt circle; with none, top or bottom the dimension is refused.",
                     "type": "string",
                     "enum": ["none","left", "right", "top", "bottom"]
                 },

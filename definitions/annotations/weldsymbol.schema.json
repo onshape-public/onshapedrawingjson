@@ -1,0 +1,216 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/weldsymbol",
+    "title": "Weld Symbol",
+    "description": "Defines a welding symbol with arrow-side and other-side weld data, an optional leader, and joint/reference options.",
+    "type": "object",
+    "properties": {
+        "logicalId": {
+            "$ref": "commonproperties.schema.json#/properties/logicalId"
+        },
+        "position": {
+            "description": "Weld symbol position, non-associative.",
+            "$ref": "types/point.schema.json"
+        },
+        "leaderPosition": {
+            "description": "Leader arrow attachment point, associative. Supply the entity reference on the point (logicalId, or deterministicId/uniqueId plus viewId) so the leader attaches to the joint edge. Required on create: like the weld symbol command, a weld symbol always has a leader on the joint. On edit, the existing leader is moved.",
+            "$ref": "types/point.schema.json"
+        },
+        "arrowSide": {
+            "description": "Weld data for the arrow side.",
+            "$ref": "#/$defs/weldSide"
+        },
+        "otherSide": {
+            "description": "Weld data for the other side.",
+            "$ref": "#/$defs/weldSide"
+        },
+        "jointType": {
+            "description": "Joint spacer type.",
+            "type": "string",
+            "enum": [
+                "None",
+                "DoubleVGroove",
+                "DoubleBevelGroove",
+                "DoubleUGroove",
+                "DoubleJGroove",
+                "DoubleFlareV",
+                "DoubleFlareBevel"
+            ]
+        },
+        "staggerSide": {
+            "description": "Which side leads when staggered.",
+            "type": "string",
+            "enum": [
+                "Left",
+                "Right"
+            ]
+        },
+        "reference": {
+            "description": "Reference / tail text.",
+            "type": "string"
+        },
+        "textHeight": {
+            "$ref": "commonproperties.schema.json#/properties/textHeight"
+        },
+        "color": {
+            "$ref": "commonproperties.schema.json#/properties/color"
+        },
+        "font": {
+            "$ref": "commonproperties.schema.json#/properties/font"
+        },
+        "arrowSize": {
+            "$ref": "commonproperties.schema.json#/properties/arrowSize"
+        },
+        "arrowType": {
+            "$ref": "commonproperties.schema.json#/properties/arrowType"
+        },
+        "overrides": {
+            "description": "Style properties of the weld symbol that are overridden instead of taken from its style: color, font, textHeight, arrowSize, arrowType (textJustification does not apply to weld symbols and is rejected). Export lists the overridden ones. On create/edit it is the complete list: a listed property takes the value given in the request, or keeps its current value, as an override; a property left out is reset to the style. Without overrides, the style properties given in the request are applied as overrides and the others are left unchanged.",
+            "$ref": "commonproperties.schema.json#/properties/overrides"
+        },
+        "isAllAround": {
+            "description": "Weld goes all around the joint.",
+            "type": "boolean"
+        },
+        "isField": {
+            "description": "Field (site) weld flag is set.",
+            "type": "boolean"
+        },
+        "isFieldOnArrowSide": {
+            "description": "Field weld flag points to the arrow side.",
+            "type": "boolean"
+        },
+        "isFlipped": {
+            "description": "Symbol is flipped across the reference line.",
+            "type": "boolean"
+        },
+        "isFlipIdentificationLine": {
+            "description": "Identification (dashed) line is flipped.",
+            "type": "boolean"
+        },
+        "isStaggered": {
+            "description": "Intermittent welds are staggered.",
+            "type": "boolean"
+        },
+        "isSymmetric": {
+            "description": "Both sides are symmetric.",
+            "type": "boolean"
+        },
+        "isReferenceVisible": {
+            "description": "Reference / tail box is visible.",
+            "type": "boolean"
+        },
+        "isAnsiStandard": {
+            "description": "Symbol is drawn to the ANSI standard. Export-only, derived from the drawing standard.",
+            "type": "boolean"
+        },
+        "isDangling": {
+            "$ref": "commonproperties.schema.json#/properties/isDangling"
+        },
+        "boundingBoxPoints": {
+            "$ref": "commonproperties.schema.json#/properties/boundingBoxPoints"
+        },
+        "aliasLogicalId": {
+            "$ref": "commonproperties.schema.json#/properties/aliasLogicalId"
+        }
+    },
+    "additionalProperties": false,
+    "required": ["position"],
+    "$defs": {
+        "weldSide": {
+            "type": "object",
+            "properties": {
+                "weldType": {
+                    "description": "Weld type for this side.",
+                    "type": "string",
+                    "enum": [
+                        "None",
+                        "SquareGroove",
+                        "VGroove",
+                        "UGroove",
+                        "JGroove",
+                        "BevelGroove",
+                        "BevelBroadRootGroove",
+                        "VFlareGroove",
+                        "BevelFlareGroove",
+                        "Bead",
+                        "Fillet",
+                        "PlugOrSlot",
+                        "Seam",
+                        "Spot",
+                        "SeamCentered",
+                        "SpotCentered"
+                    ]
+                },
+                "contour": {
+                    "description": "Weld contour for this side.",
+                    "type": "string",
+                    "enum": [
+                        "None",
+                        "Flat",
+                        "Convex",
+                        "Concave"
+                    ]
+                },
+                "finishing": {
+                    "description": "Weld finishing method for this side.",
+                    "type": "string",
+                    "enum": [
+                        "None",
+                        "Chipping",
+                        "Grinding",
+                        "Hammering",
+                        "Machining",
+                        "Rolling",
+                        "Unspecified"
+                    ]
+                },
+                "size": {
+                    "description": "Weld size (S) text.",
+                    "type": "string"
+                },
+                "grooveSize": {
+                    "description": "Groove / effective throat size (E) text.",
+                    "type": "string"
+                },
+                "length": {
+                    "description": "Weld length (L) text.",
+                    "type": "string"
+                },
+                "pitch": {
+                    "description": "Weld pitch (P) text.",
+                    "type": "string"
+                },
+                "rootOpening": {
+                    "description": "Root opening (R) text.",
+                    "type": "string"
+                },
+                "grooveAngle": {
+                    "description": "Groove angle (A) text.",
+                    "type": "string"
+                },
+                "secondFilletArg1": {
+                    "description": "Second fillet first argument text.",
+                    "type": "string"
+                },
+                "secondFilletArg2": {
+                    "description": "Second fillet second argument text.",
+                    "type": "string"
+                },
+                "isArrow": {
+                    "description": "Whether the arrow option is set on this side.",
+                    "type": "boolean"
+                },
+                "isInside": {
+                    "description": "Whether the 'inside' option is set on this side.",
+                    "type": "boolean"
+                },
+                "isSecondFillet": {
+                    "description": "Whether a second fillet is present on this side.",
+                    "type": "boolean"
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

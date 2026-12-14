@@ -1,0 +1,29 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/types/leader",
+    "title": "Annotation Leader",
+    "description": "Leader line from its arrow position to the annotation.",
+    "type": "object",
+    "properties": {
+        "logicalId": {
+            "description": "Logical id of the leader.",
+            "type": "string"
+        },
+        "position": {
+            "description": "Arrow position of the leader, associative. Required for a new leader.",
+            "$ref": "point.schema.json"
+        },
+        "nodes": {
+            "description": "Bend points of the leader between the arrow position and the annotation, in sheet coordinates.",
+            "type": "array",
+            "items": {
+                "title": "Leader node",
+                "$ref": "point.schema.json"
+            }
+        },
+        "isDangling": {
+            "$ref": "../commonproperties.schema.json#/properties/isDangling"
+        }
+    },
+    "additionalProperties": false
+}

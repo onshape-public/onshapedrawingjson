@@ -21,7 +21,8 @@
             { "$ref": "editviewrequest.schema.json" },
             { "$ref": "deleteentityrequest.schema.json" },
             { "$ref": "createsheetrequest.schema.json" },
-            { "$ref": "editsheetrequest.schema.json" }
+            { "$ref": "editsheetrequest.schema.json" },
+            { "$ref": "editpropertiesrequest.schema.json" }
           ]
         }
       }

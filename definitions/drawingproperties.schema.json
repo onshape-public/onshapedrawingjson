@@ -2,18 +2,700 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://drawing-schemas.onshape.com/drawingproperties",
     "title": "Drawing Properties",
-    "description": "Drawing-level properties that apply to the whole drawing (all sheets).",
+    "description": "Drawing-level properties that apply to all sheets. Sizes are in drawing units.",
     "type": "object",
     "properties": {
         "standard": {
             "description": "CAD drafting standard the drawing is based on.",
-            "type": "string",
-            "enum": ["ANSI", "ISO", "JIS"]
+            "$ref": "#/definitions/Standard"
         },
         "units": {
             "description": "Default drawing units.",
             "type": "string",
-            "enum": ["Inches", "Inches-Fraction", "Millimeter", "Feet-Inches", "Meters", "Centimeters", "Feet", "Yard", "Degree"]
+            "enum": [
+                "Inches",
+                "Inches-Fraction",
+                "Millimeter",
+                "Feet-Inches",
+                "Meters",
+                "Centimeters",
+                "Feet",
+                "Yard",
+                "Degree"
+            ]
+        },
+        "annotations": {
+            "description": "Drawing's default properties for all annotations.",
+            "type": "object",
+            "properties": {
+                "arrow": {
+                    "description": "Arrowhead style shared by all annotations. The edit accepts ClosedFilled, Closed and Open.",
+                    "$ref": "#/definitions/ArrowStyle"
+                },
+                "notes": {
+                    "description": "Default properties for all notes.",
+                    "$ref": "#/definitions/NoteStyle"
+                },
+                "flagNotes": {
+                    "description": "Default properties for all flag notes. Their text height follows the callouts, so the edit accepts only its current value.",
+                    "$ref": "#/definitions/FlagNoteStyle"
+                },
+                "callouts": {
+                    "description": "Default properties for all callouts.",
+                    "$ref": "#/definitions/CalloutStyle"
+                },
+                "centerOfMass": {
+                    "description": "Default properties for all center of mass symbols.",
+                    "$ref": "#/definitions/CenterOfMassStyle"
+                },
+                "datums": {
+                    "description": "Default properties for all datums.",
+                    "$ref": "#/definitions/DatumStyle"
+                },
+                "geometricTolerances": {
+                    "description": "Default properties for all geometric tolerances.",
+                    "$ref": "#/definitions/TextOnlyStyle"
+                },
+                "surfaceFinishSymbols": {
+                    "description": "Default properties for all surface finish symbols.",
+                    "$ref": "#/definitions/TextOnlyStyle"
+                },
+                "edgeConditionSymbols": {
+                    "description": "Default properties for all edge condition symbols. Exported and editable only when the edge condition symbol capability is on.",
+                    "$ref": "#/definitions/TextOnlyStyle"
+                },
+                "weldSymbols": {
+                    "description": "Default properties for all weld symbols.",
+                    "$ref": "#/definitions/WeldSymbolStyle"
+                },
+                "bendNotes": {
+                    "description": "Default properties for all bend notes.",
+                    "$ref": "#/definitions/TextOnlyStyle"
+                },
+                "holeCallouts": {
+                    "description": "Default properties for all hole and thread callouts.",
+                    "$ref": "#/definitions/HoleCalloutStyle"
+                },
+                "centermarks": {
+                    "description": "Default properties for all centermarks.",
+                    "$ref": "#/definitions/CentermarkStyle"
+                },
+                "centerlines": {
+                    "description": "Default properties for all centerlines: line weight, color and dash size.",
+                    "$ref": "#/definitions/LineStyle"
+                }
+            },
+            "additionalProperties": false
+        },
+        "dimensions": {
+            "description": "Drawing's default properties for all dimensions.",
+            "$ref": "#/definitions/DimensionStyle"
+        },
+        "views": {
+            "description": "Drawing's default properties for all views.",
+            "type": "object",
+            "properties": {
+                "projectionAngle": {
+                    "description": "Projection angle of projected views.",
+                    "type": "string",
+                    "enum": [
+                        "FirstAngle",
+                        "ThirdAngle"
+                    ]
+                },
+                "visibleEdges": {
+                    "description": "Visible edges of views. The edit changes lineWeight and color.",
+                    "$ref": "#/definitions/LineStyle"
+                },
+                "viewLabels": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "insertViewDefaults": {
+                    "description": "Defaults applied to newly inserted views.",
+                    "type": "object",
+                    "properties": {
+                        "simplificationDetails": {
+                            "description": "Simplification of the view geometry.",
+                            "$ref": "view.schema.json#/properties/simplificationDetails"
+                        },
+                        "hiddenLines": {
+                            "description": "Show hidden lines.",
+                            "type": "boolean"
+                        },
+                        "tangentEdgeDisplay": {
+                            "title": "TangentEdges",
+                            "description": "Display style of tangent edges.",
+                            "$ref": "view.schema.json#/properties/tangentEdges"
+                        },
+                        "scaleLabel": {
+                            "description": "Show the scale label.",
+                            "type": "boolean"
+                        },
+                        "autoCentermarks": {
+                            "description": "Add centermarks automatically. Applies to part views only; ignored for assembly views.",
+                            "type": "boolean"
+                        },
+                        "autoCenterlines": {
+                            "description": "Add centerlines automatically. Applies to part views only; ignored for assembly views.",
+                            "type": "boolean"
+                        },
+                        "threads": {
+                            "description": "Show threads. Applies to part views only; ignored for assembly views.",
+                            "type": "boolean"
+                        },
+                        "bendLines": {
+                            "description": "Show bend lines. Applies to part views only; ignored for assembly views.",
+                            "type": "boolean"
+                        },
+                        "bendNotes": {
+                            "description": "Show bend notes. Applies to part views only; ignored for assembly views.",
+                            "type": "boolean"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "hiddenEdges": {
+                    "description": "Hidden edges of views, shown when hidden lines are on. The edit changes lineWeight, color and dashSize.",
+                    "$ref": "#/definitions/LineStyle"
+                },
+                "tangentEdges": {
+                    "description": "Tangent edges of views. The edit changes lineWeight, color and dashSize.",
+                    "$ref": "#/definitions/LineStyle"
+                },
+                "explodedLines": {
+                    "description": "Exploded lines of exploded views. The edit changes lineWeight, color and dashSize.",
+                    "$ref": "#/definitions/LineStyle"
+                },
+                "sectionViews": {
+                    "description": "Default properties for all section views.",
+                    "type": "object",
+                    "properties": {
+                        "cuttingLine": {
+                            "description": "Section cutting line. The edit changes lineWeight and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "arrow": {
+                            "description": "Section line arrowhead. The edit accepts ClosedFilled, Closed and Open.",
+                            "$ref": "#/definitions/ArrowStyle"
+                        },
+                        "label": {
+                            "$ref": "annotations/types/textstyle.schema.json"
+                        },
+                        "hatchPatternType": {
+                            "title": "PatternCategory",
+                            "description": "Pattern type of the section hatch, derived from hatchPattern. Read-only; ignored on edit, a different value included.",
+                            "readOnly": true,
+                            "$ref": "annotations/hatch.schema.json#/properties/patternCategory"
+                        },
+                        "hatchPattern": {
+                            "description": "Hatch pattern of view and region hatches: a name of annotations/types/hatchpattern.schema.json, or None (no hatch, not a pattern of hatch entities). Solid has no hatch line weight and None has no hatch line weight or color.",
+                            "type": "string"
+                        },
+                        "hatch": {
+                            "description": "Section hatch lines. The edit changes lineWeight and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "regionFactor": {
+                            "description": "Region factor used to find the hatch regions of section views. A plain factor without units: the same range applies to drawings in any unit.",
+                            "type": "number",
+                            "minimum": 1.27,
+                            "maximum": 10
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "detailViews": {
+                    "description": "Default properties for all detail views.",
+                    "type": "object",
+                    "properties": {
+                        "profileLine": {
+                            "description": "Detail profile lines: line weight, color and line type (Phantom, Dashed or Solid).",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "arrow": {
+                            "description": "Detail view boundary arrowhead. The edit accepts None, ClosedFilled, Closed and Open.",
+                            "$ref": "#/definitions/ArrowStyle"
+                        },
+                        "label": {
+                            "$ref": "annotations/types/textstyle.schema.json"
+                        },
+                        "profileStyle": {
+                            "description": "How the detail profile is drawn.",
+                            "$ref": "detailView.schema.json#/properties/profileStyle"
+                        },
+                        "showProfile": {
+                            "description": "Show the detail view profile; always true with the Connected profile style.",
+                            "type": "boolean"
+                        },
+                        "clipBorderToGeometry": {
+                            "description": "Clip the detail border to the geometry.",
+                            "type": "boolean"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "auxiliaryViews": {
+                    "description": "Default properties for all auxiliary views.",
+                    "type": "object",
+                    "properties": {
+                        "showViewReferenceIndicator": {
+                            "description": "Show the view reference indicator; the format, viewing line, arrow and label style apply only when it is shown.",
+                            "type": "boolean"
+                        },
+                        "viewReferenceFormat": {
+                            "description": "Format of the view reference indicator; the viewing line weight applies only to Line.",
+                            "type": "string",
+                            "enum": [
+                                "Line",
+                                "Arrow"
+                            ]
+                        },
+                        "viewingLine": {
+                            "description": "Auxiliary viewing line. The edit changes lineWeight and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "arrow": {
+                            "description": "Auxiliary view arrowhead. The edit accepts ClosedFilled, Closed and Open.",
+                            "$ref": "#/definitions/ArrowStyle"
+                        },
+                        "label": {
+                            "$ref": "annotations/types/textstyle.schema.json"
+                        },
+                        "labelPrefix": {
+                            "description": "Prefix of the view label.",
+                            "type": "string"
+                        },
+                        "labelStyle": {
+                            "description": "Style of the view label.",
+                            "type": "string",
+                            "enum": [
+                                "A",
+                                "A-A"
+                            ]
+                        },
+                        "labelSuffix": {
+                            "description": "Suffix of the view label.",
+                            "type": "string"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "breakViews": {
+                    "description": "Break lines of broken views. The edit changes lineWeight and color.",
+                    "$ref": "#/definitions/LineStyle"
+                },
+                "cosmeticThreads": {
+                    "description": "Default properties for all cosmetic threads.",
+                    "type": "object",
+                    "properties": {
+                        "standard": {
+                            "description": "Standard the cosmetic threads are drawn to.",
+                            "$ref": "#/definitions/Standard"
+                        },
+                        "line": {
+                            "description": "Cosmetic thread lines. The edit changes lineWeight, color and dashSize.",
+                            "$ref": "#/definitions/LineStyle"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "flatPatternViews": {
+                    "description": "Default properties for all flat pattern views.",
+                    "type": "object",
+                    "properties": {
+                        "allBendLines": {
+                            "description": "Line weight of all bend lines (up and down).",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "upBendLines": {
+                            "description": "Up bend lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "downBendLines": {
+                            "description": "Down bend lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "bendTangentEdges": {
+                            "description": "Bend tangent edges: line weight and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "counterboreCountersinkUp": {
+                            "description": "Counterbore and countersink up lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "counterboreCountersinkDown": {
+                            "description": "Counterbore and countersink down lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "formTear": {
+                            "description": "Form tear lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "formUp": {
+                            "description": "Form up lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "formDown": {
+                            "description": "Form down lines: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        },
+                        "formCentermarks": {
+                            "description": "Form centermarks: line type (Solid, Dashed or Center) and color.",
+                            "$ref": "#/definitions/LineStyle"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        }
+    },
+    "definitions": {
+        "TextOnlyStyle": {
+            "description": "Annotation type whose drawing properties are only text properties.",
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                }
+            },
+            "additionalProperties": false
+        },
+        "LineStyle": {
+            "title": "LineProperties",
+            "description": "Line properties.",
+            "type": "object",
+            "properties": {
+                "lineWeight": {
+                    "$ref": "annotations/commonproperties.schema.json#/properties/lineWeight"
+                },
+                "lineType": {
+                    "description": "Line type. Each use lists the members and line types the edit accepts; any other line type is exported as stored and accepted only unchanged.",
+                    "type": "string"
+                },
+                "color": {
+                    "$ref": "annotations/types/color.schema.json"
+                },
+                "dashSize": {
+                    "description": "Dash size (line type scale), from 0.01 to 5.",
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 5
+                }
+            },
+            "additionalProperties": false
+        },
+        "ArrowStyle": {
+            "description": "Arrowhead properties.",
+            "type": "object",
+            "properties": {
+                "size": {
+                    "description": "Arrowhead size, in drawing units.",
+                    "$ref": "annotations/commonproperties.schema.json#/properties/arrowSize"
+                },
+                "type": {
+                    "description": "Arrowhead type.",
+                    "$ref": "annotations/commonproperties.schema.json#/properties/arrowType"
+                }
+            },
+            "additionalProperties": false
+        },
+        "ChamferStyle": {
+            "type": "string",
+            "enum": [
+                "Note",
+                "Dimension"
+            ]
+        },
+        "FitClassStandard": {
+            "title": "FitClassStandard",
+            "description": "Standard of the fit class tolerances.",
+            "type": "string",
+            "enum": [
+                "ISO",
+                "ANSI"
+            ]
+        },
+        "Standard": {
+            "type": "string",
+            "enum": [
+                "ANSI",
+                "ISO",
+                "JIS"
+            ]
+        },
+        "NoteStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "hidePropertyPlaceholder": {
+                    "description": "Hide the placeholder of empty property fields.",
+                    "type": "boolean"
+                },
+                "hidePropertyBackground": {
+                    "description": "Hide the background of property fields.",
+                    "type": "boolean"
+                }
+            },
+            "additionalProperties": false
+        },
+        "FlagNoteStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "borderShape": {
+                    "title": "CalloutBorderShape",
+                    "description": "Border shape of the flag note. The edit accepts every shape but Split Circle.",
+                    "$ref": "annotations/callout.schema.json#/properties/borderShape"
+                }
+            },
+            "additionalProperties": false
+        },
+        "CalloutStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "textJustification": {
+                    "description": "Horizontal justification of the callout text.",
+                    "$ref": "annotations/commonproperties.schema.json#/properties/textJustification"
+                },
+                "stackDirection": {
+                    "description": "Direction in which stacked callouts are added.",
+                    "$ref": "annotations/commonproperties.schema.json#/properties/stackDirection"
+                },
+                "stackGap": {
+                    "description": "Gap between stacked callouts, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number"
+                }
+            },
+            "additionalProperties": false
+        },
+        "CenterOfMassStyle": {
+            "type": "object",
+            "properties": {
+                "diameterSize": {
+                    "description": "Diameter of the center of mass symbol, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number"
+                }
+            },
+            "additionalProperties": false
+        },
+        "DatumStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "datumSize": {
+                    "description": "Size of the datum feature symbol, in drawing units.",
+                    "type": "number"
+                },
+                "targetHatchPatternType": {
+                    "title": "PatternCategory",
+                    "description": "Pattern type of the datum target hatch, derived from targetHatchPattern. Read-only; ignored on edit, a different value included.",
+                    "readOnly": true,
+                    "$ref": "annotations/hatch.schema.json#/properties/patternCategory"
+                },
+                "targetHatchPattern": {
+                    "description": "Pattern of the datum target hatch.",
+                    "$ref": "annotations/types/hatchpattern.schema.json"
+                }
+            },
+            "additionalProperties": false
+        },
+        "CentermarkStyle": {
+            "type": "object",
+            "properties": {
+                "lineWeight": {
+                    "$ref": "annotations/commonproperties.schema.json#/properties/lineWeight"
+                },
+                "color": {
+                    "$ref": "annotations/types/color.schema.json"
+                },
+                "markSize": {
+                    "description": "Size of the center mark, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "gapSize": {
+                    "description": "Gap between the center mark and its extended lines, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "showExtendedLines": {
+                    "description": "Show the extended lines of centermarks.",
+                    "type": "boolean"
+                }
+            },
+            "additionalProperties": false
+        },
+        "WeldSymbolStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "weldStandard": {
+                    "description": "Standard the weld symbols are drawn to.",
+                    "type": "string",
+                    "enum": [
+                        "ANSI",
+                        "ISO"
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "HoleCalloutStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "indicator": {
+                    "description": "Multiplier between count and value.",
+                    "type": "string",
+                    "enum": [
+                        "X",
+                        "x",
+                        "-"
+                    ]
+                },
+                "fitStandard": {
+                    "description": "Standard of the fit class.",
+                    "$ref": "#/definitions/FitClassStandard"
+                }
+            },
+            "additionalProperties": false
+        },
+        "ChamferDimensionStyle": {
+            "type": "object",
+            "properties": {
+                "degreeStyle": {
+                    "description": "Style of 45 degree chamfers.",
+                    "$ref": "#/definitions/ChamferStyle"
+                },
+                "degreeContent": {
+                    "title": "Format",
+                    "description": "Content of 45 degree chamfers; with the Dimension style, only DistanceAngle and DistanceDistance.",
+                    "$ref": "annotations/dimensions/chamferdimension.schema.json#/properties/format"
+                },
+                "nonDegreeStyle": {
+                    "description": "Style of non 45 degree chamfers.",
+                    "$ref": "#/definitions/ChamferStyle"
+                },
+                "nonDegreeContent": {
+                    "title": "Format",
+                    "description": "Content of non 45 degree chamfers, other than SymbolDistance; with the Dimension style, only DistanceAngle and DistanceDistance.",
+                    "$ref": "annotations/dimensions/chamferdimension.schema.json#/properties/format"
+                },
+                "lengthPrecision": {
+                    "description": "Precision of chamfer lengths as the index in the precision list: decimal places for decimal units, 1/2^n for fractional units.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "anglePrecision": {
+                    "description": "Number of decimal places of chamfer angles.",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 6
+                }
+            },
+            "additionalProperties": false
+        },
+        "OrdinateDimensionStyle": {
+            "type": "object",
+            "properties": {
+                "ordinateStyle": {
+                    "description": "Style of ordinate dimensions.",
+                    "type": "string",
+                    "enum": [
+                        "ANSI",
+                        "ISO"
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "DiameterRadialDimensionStyle": {
+            "type": "object",
+            "properties": {
+                "showDimensionLinesByDefault": {
+                    "description": "New diameter and radial dimensions show their dimension line.",
+                    "type": "boolean"
+                }
+            },
+            "additionalProperties": false
+        },
+        "DimensionStyle": {
+            "type": "object",
+            "properties": {
+                "textStyle": {
+                    "$ref": "annotations/types/textstyle.schema.json"
+                },
+                "arrow": {
+                    "description": "Dimension arrowhead. The edit accepts None, ClosedFilled, Closed, Open, ArchTick and Dot.",
+                    "$ref": "#/definitions/ArrowStyle"
+                },
+                "textJustification": {
+                    "description": "Horizontal justification of the dimension text.",
+                    "$ref": "annotations/commonproperties.schema.json#/properties/textJustification"
+                },
+                "underlineOverriddenDimensions": {
+                    "description": "Underline dimensions whose value is overridden.",
+                    "type": "boolean"
+                },
+                "breakDimensionByDefault": {
+                    "description": "New dimensions break where they cross other dimensions.",
+                    "type": "boolean"
+                },
+                "fitStandard": {
+                    "description": "Standard of the fit class tolerances.",
+                    "$ref": "#/definitions/FitClassStandard"
+                },
+                "textAlignment": {
+                    "description": "Alignment of the dimension text.",
+                    "$ref": "annotations/formatting/dimensionformatting.schema.json#/properties/textAlignment"
+                },
+                "textGap": {
+                    "description": "Gap between the text and the dimension line, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "geometryGap": {
+                    "description": "Gap between the extension lines and the geometry, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "extensionPastLine": {
+                    "description": "Distance the extension lines extend past the dimension line, in drawing units; the allowed range depends on the drawing units.",
+                    "type": "number",
+                    "minimum": 0
+                },
+                "lockJoggedAngleTo45": {
+                    "description": "Lock the angle of all jogged dimensions to 45 degrees.",
+                    "type": "boolean"
+                },
+                "chamfer": {
+                    "description": "Default properties for all chamfer dimensions.",
+                    "$ref": "#/definitions/ChamferDimensionStyle"
+                },
+                "ordinate": {
+                    "description": "Default properties for all ordinate dimensions.",
+                    "$ref": "#/definitions/OrdinateDimensionStyle"
+                },
+                "diameterAndRadial": {
+                    "description": "Default properties for all diameter and radial dimensions.",
+                    "$ref": "#/definitions/DiameterRadialDimensionStyle"
+                }
+            },
+            "additionalProperties": false
         }
     },
     "additionalProperties": false

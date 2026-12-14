@@ -76,7 +76,27 @@
         "type": "number"
       },
       "suppressAlignmentWithParent":{
-        "description": "Suppress alignment with parent, by default it is false.",
+        "description": "Suppress alignment with parent, by default it is false. Sending viewAlignment implies true: false together with viewAlignment is refused.",
+        "type": "boolean"
+      },
+      "viewAlignment":{
+        "description": "Identifies the view this view is aligned with: any view on the same sheet, a top level view included. The center keeps the other view's center height (horizontal) or position across (vertical), and position sets the other coordinate. Moving the other view moves this one. A view aligned with its parent leaves that alignment. Omitted on edit, the alignment is unchanged. Cannot be sent with removeViewAlignment true.",
+        "type": "object",
+        "properties": {
+          "view": {
+            "description": "View to align with, on the same sheet.",
+            "$ref": "views/viewreference.schema.json"
+          },
+          "direction": {
+            "description": "Direction of the alignment with the other view: horizontal or vertical.",
+            "type": "string",
+            "enum": ["horizontal", "vertical"]
+          }
+        },
+        "required": ["view", "direction"]
+      },
+      "removeViewAlignment":{
+        "description": "True if the view's alignment with another view is removed; otherwise, false. The view is then not aligned; suppressAlignmentWithParent false aligns it with its parent again. Edit only. Cannot be sent with viewAlignment.",
         "type": "boolean"
       },
       "synchronizeBreaksFromParent":{
@@ -136,7 +156,7 @@
         "$ref": "sheetreference.schema.json"
       },
       "name":{
-        "description": "View name as in view properties.",
+        "description": "Name of the view. Must not be empty, at most 50 characters, without the characters <>/\\\":;?*|,=`.",
         "type": "string"
       },
       "fullName":{
@@ -146,6 +166,10 @@
       "label":{
         "description": "Label that is shown below the view. It contains view label and/or scale.",
         "type": "string"
+      },
+      "labelFormat":{
+        "description": "Formatting of the view label. Read-only.",
+        "$ref": "annotations/types/textstyle.schema.json"
       },
       "labelDefinition":{
         "description": "View label as specified in view properties.",
@@ -182,7 +206,7 @@
         "type": "boolean"
       },
       "showHiddenLines":{
-        "description": "Show the lines of a view that are not visible in current view position (hidden lines), by default it is false.",
+        "description": "Show the lines of a view that are not visible in current view position (hidden lines), by default it is false. Also becomes false when hiddenEdges hides every hidden line of the view, even when the same request sends true.",
         "type": "boolean"
       },
       "showCenterlines":{
@@ -225,6 +249,54 @@
         "description": "Show sketches in assembly view, by default it is false.",
         "type": "boolean"
       },
+      "hiddenParts":{
+        "description": "Occurrence paths of the assembly parts hidden in the view. On edit the array replaces the whole list, so an empty array shows every part. A child view copies its parent's list when created and keeps its own afterwards. Assembly views only, refused on any other view. The paths are checked against the parts of the view on edit and on a child view; on a top-level view they are sent to Onshape as given.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hiddenEdges":{
+        "description": "Edges of the view that are hidden. On edit the array replaces the whole list, so an empty array shows every edge, and an edge of a hidden part is listed by uniqueId alone; send it back to keep it hidden. On create each edge is named by its deterministicId, resolved in the new view (uniqueId and viewId are ignored); an edge with a uniqueId alone, as the export names an edge of a hidden part, is skipped, and an id the new view does not show, such as a silhouette or a section cut edge, refuses the request. A plain model edge id also hides the segments the view splits it into. When the array names every hidden line of a view that shows its hidden lines, hidden lines are turned off instead, as Show/hide edges does: export then reports showHiddenLines false and leaves those lines out, also when the same request sends showHiddenLines true. A view that shows only some of its hidden lines (picked in Show/hide edges) is not described by the API, and hiding one of its hidden lines is refused.",
+        "type": "array",
+        "items": {
+          "$ref": "annotations/types/edge.schema.json"
+        }
+      },
+      "edgeStyles":{
+        "description": "Edges of the view drawn with their own linestyle, as set by Adjust linestyle. On edit the array replaces the whole list, and an edge left out goes back to the drawing's properties; an edge of a hidden part is listed by uniqueId alone, send it back to keep its style. On create each edge is named by its deterministicId, resolved in the new view (uniqueId and viewId are ignored); an edge with a uniqueId alone is skipped, and an id the new view does not show refuses the request. An entry that repeats what the export gives for the edge keeps its stored style, even where that style holds a value outside the ones below (a layer linetype, weight or color the dialog kept); the byLayer and byBlock colors the export writes are accepted on every edge. A plain model edge id also styles the segments the view splits it into.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "edge": {
+              "description": "Edge of this view.",
+              "$ref": "annotations/types/edge.schema.json"
+            },
+            "lineStyle": {
+              "description": "Linestyle of the edge.",
+              "type": "string",
+              "enum": ["solid", "phantom", "center", "dashed", "dotted"]
+            },
+            "lineWeight": {
+              "description": "Line weight of the edge. Left out for ByLayer. Export reports a weight kept from the layer as stored, even outside the list; it is accepted only when the entry repeats the stored style.",
+              "$ref": "annotations/commonproperties.schema.json#/properties/lineWeight"
+            },
+            "dashes": {
+              "description": "Scale of the dash pattern, from 0.01 to 5. Has no visible effect on a solid line.",
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 5
+            },
+            "color": {
+              "description": "Color of the edge, byColor or byACI with red, green and blue. byLayer or byBlock, which export writes for a color the dialog kept from the layer, are accepted too.",
+              "$ref": "annotations/types/color.schema.json"
+            }
+          },
+          "required": ["edge", "lineStyle", "dashes", "color"],
+          "additionalProperties": false
+        }
+      },
       "displayStateId":{
         "description": "Display state id or ‘followParentId'. For all parent views, the default is ‘showAllNodeId'. All child views default to 'followParentId' display state.",
         "type": "string"
@@ -263,8 +335,12 @@
         "type": "boolean"
       },
       "isCropView": {
-        "description": "True if this view is cropped, by default it is false.",
+        "description": "True if this view is cropped, by default it is false. Sent as false on edit, it removes the crop of the view and leaves its boundary on the sheet as a sketch curve; false with cropProfile is refused. Sent as true without cropProfile, the view must already be cropped.",
         "type": "boolean"
+      },
+      "cropProfile": {
+        "description": "Closed profile that crops the view: only the part of the view inside it is shown. Its points are in view coordinates when they give the cropped view's viewId, otherwise in sheet coordinates; on create the viewId is not checked, as the view does not exist yet. On create, sheet coordinates are read with the uncropped view centered on position, and the view is then moved so that the cropped view is centered on position. On edit, sheet coordinates are read at the view's current placement, before a position, rotation, scale or viewAlignment sent in the same request moves or scales it. On create only a top-level or projected view can be cropped. On edit a top-level, projected, auxiliary or section view can be, unless it has breaks, is a flat pattern view, or is projected from a section view with the section cut applied. The profile must overlap this view and no other. The crop keeps the coordinates of its points, not their references. On edit it replaces the crop of the view; the exported profile sent back unchanged leaves the view as it is. As SketchEntities it takes one spline, circle or closed polyline, or lines forming one closed loop, which make a Polygon (four perpendicular lines included); the entities are erased.",
+        "$ref": "views/types/profile.schema.json"
       }
     },
     "unevaluatedProperties": false,

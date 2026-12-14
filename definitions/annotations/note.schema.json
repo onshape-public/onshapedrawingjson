@@ -15,6 +15,9 @@
         "leaderPosition": {
             "$ref": "commonproperties.schema.json#/properties/leaderPosition"
         },
+        "leaders": {
+            "$ref": "commonproperties.schema.json#/properties/leaders"
+        },
         "contents": {
             "description":"The text contents. May include MText formatting codes.",
             "type": "string"

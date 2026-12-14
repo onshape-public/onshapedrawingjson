@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/types/textstyle",
+    "title": "TextStyle",
+    "description": "Text properties.",
+    "type": "object",
+    "properties": {
+        "font": {
+            "$ref": "font.schema.json"
+        },
+        "textHeight": {
+            "description": "Text height, in drawing units.",
+            "$ref": "../commonproperties.schema.json#/properties/textHeight"
+        },
+        "color": {
+            "$ref": "color.schema.json"
+        },
+        "bold": {
+            "description": "Bold text.",
+            "type": "boolean"
+        },
+        "italic": {
+            "description": "Italic text.",
+            "type": "boolean"
+        }
+    },
+    "additionalProperties": false
+}

@@ -13,11 +13,11 @@
             "$ref": "../types/point.schema.json"
         },
         "rows": {
-            "description": "Number of rows in the table (must be greater than zero)",
+            "description": "Number of rows in the table, including the title and header rows; on edit, rows are added or removed at the end.",
             "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeIntegerDefault0"
         },
         "columns": {
-            "description": "Number of columns in the table (must be greater than zero)",
+            "description": "Number of columns in the table, greater than zero; on edit, columns are added or removed at the right.",
             "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeIntegerDefault0"
         },
         "formatting": {
@@ -25,25 +25,25 @@
             "$ref": "../formatting/tableformatting.schema.json"
         },
         "showTitleRow": {
-            "description": "Flag to determine visible state of title row",
+            "description": "Whether the table has a title row; on edit, the title row is added at the top or removed.",
             "type": "boolean",
             "default": false
         },
         "showHeaderRow": {
-            "description": "Flag to determine visible state of header row",
+            "description": "Whether the table has a header row; on edit, the header row is added below the title row or removed.",
             "type": "boolean",
             "default": false
         },
         "horizontalCellMargin": {
-            "description": "Horizontal margin around cell text",
-            "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeIntegerDefault0"
+            "description": "Horizontal margin between the cell text and the cell border; zero keeps the margin of the table style.",
+            "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeDecimalDefault0"
         },
         "verticalCellMargin": {
-            "description": "Vertical margin around cell text",
-            "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeIntegerDefault0"
+            "description": "Vertical margin between the cell text and the cell border; zero keeps the margin of the table style.",
+            "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeDecimalDefault0"
         },
         "cells": {
-            "description": "Cells in the table",
+            "description": "Cells of the table. On edit, only the listed cells change.",
             "type": "array",
             "items": {
               "title": "Cell",

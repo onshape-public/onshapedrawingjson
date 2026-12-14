@@ -17,7 +17,7 @@
         "type": "string"
       },
       "content": {
-        "description": "Cell content",
+        "description": "Cell content. On edit, the cell keeps its content when this is omitted.",
         "type": "string"
       },
       "isContentOverridden": {
@@ -26,7 +26,7 @@
         "default": false
       },
       "alignment": {
-        "description": "Cell alignment",
+        "description": "Cell alignment. On edit, the cell keeps its alignment when this is omitted.",
         "$ref": "../../types/alignment.schema.json"
       },
       "font": {
@@ -34,33 +34,28 @@
         "$ref": "../../types/font.schema.json"
       },
       "isStrikeThrough": {
-        "description": "Flag to identify if cell content is strikedthrough.",
-        "type": "boolean",
-        "default": false
+        "description": "Whether the cell content is struck through; on edit, an omitted value keeps the cell's.",
+        "type": "boolean"
       },
       "isUnderlined": {
-        "description": "Flag to identify if cell content is underlined.",
-        "type": "boolean",
-        "default": false
+        "description": "Whether the cell content is underlined; on edit, an omitted value keeps the cell's.",
+        "type": "boolean"
       },
       "isBold": {
-        "description": "Flag to identify if cell content is bold",
-        "type": "boolean",
-        "default": false
+        "description": "Whether the cell content is bold; on edit, an omitted value keeps the cell's.",
+        "type": "boolean"
       },
       "isItalic": {
-        "description": "Flag to identify if cell content is italic",
-        "type": "boolean",
-        "default": false
+        "description": "Whether the cell content is italic; on edit, an omitted value keeps the cell's.",
+        "type": "boolean"
       },
       "contentColor": {
-        "description": "Content color of cell",
+        "description": "Content color of cell. On edit, the cell keeps its color when this is omitted.",
         "$ref":"../../types/color.schema.json"
       },
       "isMerged": {
-        "description": "Flag to identify the merge cell",
-        "type": "boolean",
-        "default": false
+        "description": "Whether the cell is merged with the range minRow/minCol to maxRow/maxCol; on edit, false unmerges the range and an omitted value keeps it.",
+        "type": "boolean"
       },
       "minRow": {
         "description": "Minimum row index of the merged cell",

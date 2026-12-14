@@ -31,8 +31,16 @@
             "$ref": "types/boundingBoxPoints.schema.json"
         },
         "leaderPosition": {
-            "description": "Leader arrow position, associative.",
+            "description": "Arrow position of the first leader, associative; same as leaders[0].position.",
             "$ref": "types/point.schema.json"
+        },
+        "leaders": {
+            "description": "Leaders of the annotation, in creation order; takes precedence over leaderPosition.",
+            "type": "array",
+            "items": {
+                "title": "Leader",
+                "$ref": "types/leader.schema.json"
+            }
         },
         "color": {
             "description": "Object color, as displayed: from the style, or overridden (see overrides).",
@@ -44,8 +52,9 @@
             "exclusiveMinimum": 0
         },
         "arrowSize": {
-            "description": "Leader arrow size, as displayed: from the style, or overridden (see overrides).",
-            "type": "number"
+            "description": "Arrow size in drawing units. Both minimum and maximum allowed values depend on the drawing units, and the minimum must always be greater than 0.",
+            "type": "number",
+            "exclusiveMinimum": 0
         },
         "arrowType": {
             "description": "Leader arrow type, as displayed: from the style, or overridden (see overrides). One of the arrowheads of the drawing properties: ClosedFilled, Closed, Open, Dot, DotMediumOnshape, ArchTick, None (DotSmall is exported for the small dot of some leaders).",
@@ -76,7 +85,7 @@
             "type": "boolean"
         },
         "prefix": {
-            "description": "Prefix of the displayed value",
+            "description": "Text before the displayed value. On a dimension it is the Prefix field of the dimension panel: on a dimension other than a chamfer dimension it is the text before <> in formatting.dimpost, with the R or diameter symbol (%%c) of a radial or diametric dimension, and it is exported whether or not it was set. Create and edit of a dimension writes it into formatting.dimpost; sending the exported prefix back changes nothing. A line-to-line dimension created between two silhouette edges of one cylinder with no prefix gets the diameter symbol, as the line-to-line command does; prefix \"\" leaves it out.",
             "type": "string"
         },
         "suffix": {
@@ -170,6 +179,30 @@
             "description": "Line weight in hundredths of a millimeter.",
             "type": "integer",
             "enum": [ 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 120, 140, 158, 200 ]
+        },
+        "textJustification": {
+            "title": "TextJustification",
+            "description": "Horizontal justification of the text, as defined by the drawing settings or overridden; None applies only to callouts.",
+            "type": "string",
+            "enum": [
+                "None",
+                "Left",
+                "Center",
+                "Right",
+                "Auto"
+            ]
+        },
+        "stackDirection": {
+            "title": "StackDirection",
+            "description": "Direction in which callouts are stacked under the stack root.",
+            "type": "string",
+            "enum": [
+                "Automatic",
+                "Up",
+                "Down",
+                "Left",
+                "Right"
+            ]
         },
         "dateFormat": {
             "description": "Format of a date: any of the date formats of the Drawing UI, as the Drawing UI shows it (spaces included).",

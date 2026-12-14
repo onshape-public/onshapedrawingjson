@@ -1,0 +1,49 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://drawing-schemas.onshape.com/annotations/rectangle",
+	"title": "Rectangle",
+	"description": "Rectangle sketch defined by two diagonal corners, or by a center and one corner. Create only; the rectangle is stored as four sketch lines (Onshape::Line).",
+	"type": "object",
+	"properties": {
+		"viewId": {
+			"description": "Id of the view the rectangle is grouped with. Omitted: the view the rectangle overlaps, or the sheet.",
+			"type": "string"
+		}
+	},
+	"oneOf": [
+		{
+			"title": "Corner rectangle (two diagonal corner points)",
+			"properties": {
+				"corner1": {
+					"description": "First corner point of the rectangle.",
+					"$ref": "types/point.schema.json"
+				},
+				"corner2": {
+					"description": "Opposite (diagonal) corner point of the rectangle.",
+					"$ref": "types/point.schema.json"
+				}
+			},
+			"required": [
+				"corner1",
+				"corner2"
+			]
+		},
+		{
+			"title": "Center rectangle (center point and one corner point)",
+			"properties": {
+				"center": {
+					"description": "Center point of the rectangle.",
+					"$ref": "types/point.schema.json"
+				},
+				"corner": {
+					"description": "One corner point of the rectangle; the opposite corner is mirrored through the center.",
+					"$ref": "types/point.schema.json"
+				}
+			},
+			"required": [
+				"center",
+				"corner"
+			]
+		}
+	]
+}

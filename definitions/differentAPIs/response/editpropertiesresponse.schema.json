@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drawing-schemas.onshape.com/differentAPIs/response/editpropertiesresponse",
+  "title": "Edited drawing properties response info",
+  "type": "object",
+  "properties": {
+    "propertiesResponse": {
+      "description": "Status of the drawing properties edit",
+      "type": "object",
+      "properties": {
+        "status": {
+          "description": "Overall editing status: OK, or Failed when the request was rejected and nothing changed",
+          "type": "string"
+        },
+        "statusCode": {
+          "description": "Html status code",
+          "type": "string"
+        },
+        "errorDescription": {
+          "description": "Editing error description",
+          "type": "string"
+        },
+        "changeId": {
+          "description": "Microversion of the change",
+          "type": "string"
+        },
+        "results": {
+          "description": "One entry for the drawing properties",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Editing status",
+                "type": "string"
+              },
+              "errorDescription": {
+                "description": "Editing error description, naming the rejected property",
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "requestId": {
+      "type": "string",
+      "description": "Unique id for proper request tracking"
+    },
+    "messageName": {
+      "type": "string",
+      "const": "queryEditPropertiesResponse"
+    },
+    "version": {
+      "description": "Onshape release version",
+      "type": "string"
+    },
+    "documentId": {
+      "description": "Onshape document id",
+      "type": "string"
+    },
+    "elementId": {
+      "type": "string"
+    },
+    "workspaceId": {
+      "type": "string"
+    },
+    "microversionId": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [ "propertiesResponse", "messageName", "documentId", "elementId" ]
+}

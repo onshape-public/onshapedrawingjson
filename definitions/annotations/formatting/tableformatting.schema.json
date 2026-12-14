@@ -5,13 +5,16 @@
     "type": "object",
     "properties": {
         "flowDirection":{
+            "description": "Direction in which the table rows are stacked.",
             "type": "string",
             "enum": ["TtoB", "BtoT"]
         },
         "tableWidth": {
+            "description": "Width of the table; on edit without tableColumnWidth, the columns are scaled to it.",
             "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeDecimalDefault0"
         },
         "tableHeight": {
+            "description": "Height of the table; on edit without tableRowHeight, the rows are scaled to it.",
             "$ref": "../../propertiesUtilDefs.schema.json#/$defs/nonNegativeDecimalDefault0"
         },
         "minTableWidth": {
@@ -25,6 +28,7 @@
             "enum": ["FixedCornerNone","FixedCornerBottomLeft","FixedCornerBottomRight","FixedCornerTopLeft","FixedCornerTopRight"]
         },
         "styleByRowType":{
+            "description": "Style of each row type; on edit, an entry with alignment or contentColor is an error.",
             "type": "array",
             "items":{
                     "type": "object",
@@ -43,6 +47,7 @@
                 }
             },
         "tableColumnWidth": {
+            "description": "Column widths by column index. On edit, an index outside the table is an error.",
             "type": "array",
             "items":{
                 "type": "object",
@@ -57,6 +62,7 @@
             }
         },
         "tableRowHeight": {
+            "description": "Row heights by row index. On edit, an index outside the table is an error.",
             "type": "array",
             "items":{
                 "type": "object",

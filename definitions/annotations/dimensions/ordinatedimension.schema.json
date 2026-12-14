@@ -6,7 +6,7 @@
   "type": "object",
   "properties": {
     "type": {
-      "description": "Direction of the ordinate dimension, horizontal (X axis) or vertical (Y axis)",
+      "description": "Direction of the leader lines, which sets the distance measured: vertical leaders measure X distances from the origin, horizontal leaders measure Y distances. An ordinate dimension made in the UI to measure horizontal distances exports vertical. Place the text positions to match: above or below the points for vertical, beside them for horizontal. On edit, the direction of the existing lines does not change.",
       "type": "string",
       "enum": ["horizontal", "vertical"]
     },

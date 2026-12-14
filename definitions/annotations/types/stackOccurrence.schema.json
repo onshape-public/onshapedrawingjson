@@ -1,0 +1,47 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/types/stackOccurrence",
+    "title": "Stack Occurrence",
+    "description": "Assembly instance a stacked callout member refers to: an edge of the instance in the view, or a row of the BOM table.",
+    "type": "object",
+    "properties": {
+        "source": {
+            "description": "Where the instance is picked from: an edge in the view (View) or a BOM table row (Bom).",
+            "type": "string",
+            "enum": ["View", "Bom"]
+        },
+        "edge": {
+            "description": "Edge of the instance in the view. Required to create or move a member from the view.",
+            "$ref": "edge.schema.json"
+        },
+        "bomTable": {
+            "description": "Source Bom: logical id of the BOM table. Required with bomRow to create or move a member from the BOM.",
+            "type": "string"
+        },
+        "bomRow": {
+            "description": "Source Bom: data row index in the BOM table (0 = first row below the header, same as the BOM table cell row).",
+            "type": "integer",
+            "minimum": 0
+        },
+        "partName": {
+            "description": "Name of the referenced part. Read-only.",
+            "type": "string"
+        }
+    },
+    "additionalProperties": false,
+    "required": ["source"],
+    "dependentRequired": {
+        "bomTable": ["bomRow"],
+        "bomRow": ["bomTable"]
+    },
+    "allOf": [
+        {
+            "if": { "properties": { "source": { "const": "View" } } },
+            "then": { "not": { "anyOf": [ { "required": ["bomTable"] }, { "required": ["bomRow"] } ] } }
+        },
+        {
+            "if": { "properties": { "source": { "const": "Bom" } } },
+            "then": { "not": { "required": ["edge"] } }
+        }
+    ]
+}

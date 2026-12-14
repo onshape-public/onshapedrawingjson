@@ -5,6 +5,7 @@
     "type": "object",
     "properties": {
         "alignmentType":{
+            "description": "Row type of a table.",
             "type":"string",
             "enum": ["kUnknown","kDataRow","kTitleRow","kHeaderRow"]
         }

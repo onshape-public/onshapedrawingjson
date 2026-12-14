@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://drawing-schemas.onshape.com/annotations/sketchconstraint",
+    "title": "Sketch constraint",
+    "description": "Geometric constraint between drawing sketch entities, or between a sketch entity and a view edge. Edit is rejected.",
+    "type": "object",
+    "properties": {
+        "logicalId": {
+            "description": "Id of the constraint, accepted only by delete; it changes when the constraint moves to another constraint group. Read-only.",
+            "type": "string"
+        },
+        "constraintType": {
+            "title": "Sketch constraint type",
+            "description": "Type of the constraint.",
+            "type": "string",
+            "enum": [ "Horizontal", "Vertical", "Coincident", "Parallel", "Perpendicular", "Tangent" ]
+        },
+        "entities": {
+            "description": "Constrained geometry, in order.",
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+                "$ref": "types/constrainedentity.schema.json"
+            }
+        },
+        "viewId": {
+            "description": "Id of the view the constraint belongs to. Read-only.",
+            "type": "string"
+        }
+    },
+    "additionalProperties": false,
+    "required": [ "constraintType", "entities" ],
+    "allOf": [
+        {
+            "if": {
+                "properties": { "constraintType": { "not": { "enum": [ "Horizontal", "Vertical" ] } } },
+                "required": [ "constraintType" ]
+            },
+            "then": {
+                "properties": { "entities": { "minItems": 2 } }
+            }
+        }
+    ]
+}

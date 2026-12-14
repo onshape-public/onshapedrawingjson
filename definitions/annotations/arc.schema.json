@@ -14,7 +14,11 @@
 		},
         "aliasLogicalId": {
             "$ref": "commonproperties.schema.json#/properties/aliasLogicalId"
-        }
+        },
+		"isTangent": {
+			"description": "Whether the arc is tangent to the curve its startPoint is on, at an end of that curve. A tangent arc is exported with startPoint and endPoint besides center, radius, startAngle and endAngle; with isTangent, center, radius, startAngle and endAngle are ignored on create and edit.",
+			"type": "boolean"
+		}
 	},
 	"oneOf": [
 		{
@@ -42,7 +46,17 @@
 				"radius",
 				"startAngle",
 				"endAngle"
-			]
+			],
+			"not": {
+				"properties": {
+					"isTangent": {
+						"const": true
+					}
+				},
+				"required": [
+					"isTangent"
+				]
+			}
 		},
 		{
 			"title": "Three point arc or tangent arc",
@@ -52,7 +66,7 @@
 					"$ref": "types/point.schema.json"
 				},
 				"arcPoint": {
-					"description": "Arc point for arc",
+					"description": "Arc point for arc. Required unless isTangent is true; rejected with isTangent.",
 					"$ref": "types/point.schema.json"
 				}
 				,
@@ -63,9 +77,50 @@
 			},
 			"required": [
 				"startPoint",
-				"arcPoint",
 				"endPoint"
 			]
+		}
+	],
+	"allOf": [
+		{
+			"if": {
+				"properties": {
+					"isTangent": {
+						"const": true
+					}
+				},
+				"required": [
+					"isTangent"
+				]
+			},
+			"then": {
+				"required": [
+					"startPoint",
+					"endPoint"
+				],
+				"not": {
+					"required": [
+						"arcPoint"
+					]
+				}
+			},
+			"else": {
+				"anyOf": [
+					{
+						"required": [
+							"center",
+							"radius",
+							"startAngle",
+							"endAngle"
+						]
+					},
+					{
+						"required": [
+							"arcPoint"
+						]
+					}
+				]
+			}
 		}
 	]
 }
